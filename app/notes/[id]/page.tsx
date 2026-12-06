@@ -14,10 +14,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const note = await fetchNoteById(id);
   return {
-    title: `Note: ${note}`,
+    title: `Note: ${note.title}`,
     description: `${note.content}`,
     openGraph: {
-      title: `Note: ${note}`,
+      title: `Note: ${note.title}`,
       description: `${note.content}`,
       url: `https://08-zustand-rho-dun-49.vercel.app/notes/${id}`,
       siteName: "NoteHub",
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
           width: 1200,
           height: 630,
-          alt: `${note}`,
+          alt: `${note.title}`,
         },
       ],
       type: "article",
