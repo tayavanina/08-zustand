@@ -21,7 +21,7 @@ export async function generateMetadata({
     openGraph: {
       title: `Note: ${tag}`,
       description: `${tag}`,
-      url: `https://notehub.com/${tag}`,
+      url: `https://08-zustand-rho-dun-49.vercel.app/notes/filter/${tag}`,
       siteName: "NoteHub",
       images: [
         {
