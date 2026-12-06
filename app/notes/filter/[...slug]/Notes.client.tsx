@@ -12,6 +12,7 @@ import { SearchBox } from "@/components/SearchBox/SearchBox";
 import { useDebouncedCallback } from "use-debounce";
 // import Loader from "../Loader/Loader";
 import toast, { Toaster } from "react-hot-toast";
+import Link from "next/link";
 // import ErrorMessage from "../ErrorMessage/ErrorMessage";
 // import { useState } from "react";
 interface NotesClientProps {
@@ -21,13 +22,11 @@ interface NotesClientProps {
 function NotesClient({ tag }: NotesClientProps) {
   const [page, setPage] = useState<number>(1);
   const [search, setSearch] = useState<string>("");
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const { data, isLoading, isError, isSuccess } = useQuery({
     queryKey: ["notes", page, search, tag],
     queryFn: () => fetchNotes({ page, search, tag }),
     placeholderData: keepPreviousData,
     enabled: search != null,
-    refetchOnMount: false,
   });
 
   const handleSearch = useDebouncedCallback((search: string) => {
@@ -57,9 +56,10 @@ function NotesClient({ tag }: NotesClientProps) {
               onPageChange={setPage}
             />
           )}
-          <button className={css.button} onClick={() => setIsModalOpen(true)}>
+          {/* <button className={css.button}>Create note +</button> */}
+          <Link className={css.button} href="/notes/action/create">
             Create note +
-          </button>
+          </Link>
         </header>
 
         <Toaster />
@@ -72,12 +72,6 @@ function NotesClient({ tag }: NotesClientProps) {
               <NoteList notes={data.notes} />
             )}
           </>
-        )}
-
-        {isModalOpen && (
-          <Modal onClose={() => setIsModalOpen(false)}>
-            <NoteForm onClose={() => setIsModalOpen(false)} />
-          </Modal>
         )}
       </div>
     </>

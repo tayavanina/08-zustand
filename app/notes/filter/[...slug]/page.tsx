@@ -5,11 +5,37 @@ import {
   HydrationBoundary,
   dehydrate,
 } from "@tanstack/react-query";
+import { Metadata } from "next";
 
 interface NotesProps {
   params: Promise<{ slug: string[] }>;
 }
+export async function generateMetadata({
+  params,
+}: NotesProps): Promise<Metadata> {
+  const { slug } = await params;
+  const tag = slug[0];
+  return {
+    title: `Note: ${tag}`,
+    description: `${tag}`,
+    openGraph: {
+      title: `Note: ${tag}`,
+      description: `${tag}`,
+      url: `https://notehub.com/${tag}`,
+      siteName: "NoteHub",
+      images: [
+        {
+          url: "https://ac.goit.global/fullstack/react/og-meta.jpg",
 
+          width: 1200,
+          height: 630,
+          alt: tag,
+        },
+      ],
+      type: "article",
+    },
+  };
+}
 async function Notes({ params }: NotesProps) {
   const { slug } = await params;
   const tag = slug[0];

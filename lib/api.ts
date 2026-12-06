@@ -26,7 +26,7 @@ export const fetchNotes = async ({
         page: page,
         perPage: 12,
         search: search,
-        tag: tag,
+        ...(tag && tag !== "all" && { tag }),
       },
       headers: {
         Authorization: `Bearer ${myKey}`,
